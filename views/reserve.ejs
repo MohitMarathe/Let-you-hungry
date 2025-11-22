@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve Table - Let You Hungry</title>
+  <link rel="stylesheet" href="/stylesheets/first.css">
+</head>
+<body>
+ 
+
+  <%- include("partials/header") %>
+
+  <!-- Flash Messages -->
+<% if (success && success.length > 0) { %>
+  <div class="flash success">
+    <%= success %>
+  </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+  <div class="flash error">
+    <%= error %>
+  </div>
+<% } %>
+
+
+<section class="page-section">
+  <div class="container">
+    <h1>Reserve a Table</h1>
+    <p>Book your table in advance and enjoy our delicious meals!</p>
+
+    <form class="form-section" action="/reserve" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <input type="date" name="date" required>
+      <input type="time" name="time" required>
+      <input type="number" name="guests" placeholder="Number of Guests" min="1" required>
+      <button type="submit" class="order-btn">Reserve Now</button>
+    </form>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
+
+
+</body>
+</html>

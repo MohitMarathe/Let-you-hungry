@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Let You Hungry</title>
+  <link rel="stylesheet" href="/stylesheets/first.css" />
+</head>
+<body>
+  <!-- Hero Section with Background -->
+  <section class="hero">
+    <!-- Navbar inside hero -->
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <!-- placeholder logo (can replace with local image / png) -->
+          <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Let You Hungry logo" />
+          <span>LET YOU HUNGRY</span>
+        </div>
+
+        <!-- Search form: submits to /search?q=... -->
+        <form class="search-bar" action="/search" method="GET" role="search" autocomplete="off">
+          <div class="search-inner">
+            <input
+              type="text"
+              name="q"
+              id="search-input"
+              placeholder="Search food (try: thali, burger, veg)..."
+              aria-label="Search foods"
+              value=""
+            />
+            <button type="submit" aria-label="Search">
+              <!-- search icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- suggestions dropdown (populated by JS) -->
+          <ul class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions"></ul>
+        </form>
+
+        <div class="hero-buttons">
+  <a href="/contact" class="order-btn">Contact Us</a>
+  <a href="/reserve" class="secondary-btn">Reserve</a>
+</div>
+
+      </div>
+    </header>
+
+    <!-- Hero Text -->
+    <div class="hero-content">
+      <h1>ARE YOU <span>HUNGRY ?</span></h1>
+      <p>Fresh, hot, and tasty meals made with love.</p>
+      <!-- <div class="hero-buttons">
+        <a href="#" class="order-btn">Contact Us</a>
+        <a href="#" class="secondary-btn">Reserve</a>
+      </div> -->
+    </div>
+  </section>
+
+  
+
+  <!-- Food Cards -->
+  <section class="cards">
+   
+    <% if (foods && foods.length) { %>
+      <% foods.forEach(food => { %>
+        <div class="card">
+          <img src="<%= food.image %>" alt="<%= food.name %>">
+          <h3><%= food.name %></h3>
+          <p class="price">Price: <%= food.price %></p>
+          <div class="card-buttons">
+         <a href="/info/<%= food._id %>" class="order-btn">View Details</a>
+
+            
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="no-items">No food items available.</p>
+    <% } %>
+  </section>
+
+  <!-- Footer -->
+  <%- include("partials/footer") %>
+
+  

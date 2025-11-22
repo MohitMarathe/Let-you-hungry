@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Orders</title>
+  <link rel="stylesheet" href="/stylesheets/second.css" />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" />
+        <span>LET YOU HUNGRY</span>
+      </div>
+    </div>
+  </header>
+
+  <h1 style="text-align:center; margin-top:20px;">Your Orders</h1>
+
+  <% if (success.length > 0) { %>
+    <div class="flash success"><%= success %></div>
+  <% } %>
+  <% if (error.length > 0) { %>
+    <div class="flash error"><%= error %></div>
+  <% } %>
+
+  <div class="orders-container">
+    <% if (orders.length === 0) { %>
+      <p style="text-align:center;">No orders placed yet.</p>
+    <% } else { %>
+      <!-- <ul>
+        <% orders.forEach(order => { %>
+          <li>
+            <strong><%= order.foodName %></strong> — Quantity: <%= order.quantity %> <br>
+            Ordered on: <%= order.createdAt.toDateString() %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %> -->
+  </div>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

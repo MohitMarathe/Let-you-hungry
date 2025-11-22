@@ -1,0 +1,273 @@
+/* ---------- Product Details Page ---------- */
+
+/* -------- Navbar Styles -------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e63946;
+}
+
+.logo img {
+  width: 35px;
+  height: 35px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 1rem;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #e63946;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.login-btn,
+.signup-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-btn {
+  border: 2px solid #333;
+  color: #333;
+}
+
+.login-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+.signup-btn {
+  background: #e63946;
+  color: #fff;
+  border: 2px solid #e63946;
+}
+
+.signup-btn:hover {
+  background: #d62828;
+  border-color: #d62828;
+}
+
+.product-details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: #fafafa;
+}
+
+.details-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1000px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.details-card img {
+  max-width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.info-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-section h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.info-section .price {
+  font-size: 1.4rem;
+  color: #e63946;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.info-section .desc {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.info-section .buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* Buttons */
+.order-btn {
+  padding: 12px 24px;
+  background: #e63946;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.order-btn:hover {
+  background: #d62828;
+  transform: scale(1.05);
+}
+
+.secondary-btn {
+  padding: 12px 20px;
+  border: 2px solid #555;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #222;
+  color: #ddd;
+  padding: 50px 20px 20px;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-col h4 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #fff;
+  position: relative;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.footer-col ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #e63946;
+}
+
+.footer .brand img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.footer .brand h3 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer .brand p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.social-links a img:hover {
+  transform: scale(1.2);
+  filter: invert(39%) sepia(87%) saturate(2375%) hue-rotate(348deg) brightness(92%) contrast(91%);
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.flash {
+  padding: 10px;
+  margin: 15px auto;
+  width: 80%;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.flash.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.flash.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+

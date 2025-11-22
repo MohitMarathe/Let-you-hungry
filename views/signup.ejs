@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signup | Let You Hungry</title>
+  <link rel="stylesheet" href="/stylesheets/first.css" />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo" />
+        <span>LET YOU HUNGRY</span>
+      </div>
+      <div class="auth-buttons">
+        <a href="/login" class="login-btn">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-container">
+      <h2>Create Account 🚀</h2>
+      <p class="subtitle">Join us and never stay hungry again</p>
+
+      <% if (success && success.length > 0) { %>
+        <div class="flash success"><%= success %></div>
+      <% } %>
+      <% if (error && error.length > 0) { %>
+        <div class="flash error"><%= error %></div>
+      <% } %>
+
+      <form action="/signup" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="username">Full Name</label>
+          <input type="text" name="username" id="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" required />
+        </div>
+
+        <button type="submit" class="order-btn full-width">Signup</button>
+      </form>
+
+      <p class="switch-auth">Already have an account? <a href="/login">Login</a></p>
+    </div>
+  </section>
+
+  <%- include("partials/footer") %>
+</body>
+</html>

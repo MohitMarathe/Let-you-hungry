@@ -1,0 +1,69 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= food.name %> - Details</title>
+  <link rel="stylesheet" href="/stylesheets/second.css">
+</head>
+<body>
+  <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Let You Hungry logo" />
+      <span>LET YOU HUNGRY</span>
+    </div>
+
+   
+
+    <!-- Auth Buttons -->
+    <div class="auth-buttons">
+      <a href="/login" class="login-btn">Login</a>
+      <a href="/signup" class="signup-btn">Signup</a>
+    </div>
+  </div>
+</header>
+
+
+  <!-- Food Details Section -->
+  <section class="product-details">
+    <div class="details-card">
+      <!-- Food Image -->
+      <div class="image-section">
+        <img src="<%= food.image %>" alt="<%= food.name %>">
+      </div>
+
+      <!-- Food Info -->
+      <div class="info-section">
+        <h1><%= food.name %></h1>
+        <p class="price">₹<%= food.price %></p>
+        <p class="desc">
+          Savor the taste of <%= food.name %> — freshly prepared, rich in flavor, and made with quality ingredients. 
+          Perfect choice for your appetite!
+        </p>
+        <!-- <div class="buttons">
+          <a href="/order/<%= food._id %>" class="secondary-btn" method="POST">← Back to Home</a>
+          <button class="order-btn" >Order Now</button>
+        </div> -->
+
+        <div class="buttons">
+  
+  <a href="/" class="secondary-btn">← Back to Home</a>
+
+  <!-- Order Now Form -->
+  <form action="/order/<%= food._id %>" method="POST" style="display:inline;">
+    <button type="submit" class="order-btn">Order Now</button>
+  </form>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+ <%- include("partials/footer") %>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/stylesheets/first.css">
+</head>
+<body>
+  
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Let You Hungry Logo">
+        <span>LET YOU HUNGRY</span>
+      </div>
+
+      <form action="/search" method="GET" class="search-bar">
+        <input type="text" name="q" placeholder="Search food..." value="<%= query %>">
+        <button type="submit">🔍</button>
+      </form>
+
+      <div class="auth-buttons">
+        <a href="#" class="login-btn">Login</a>
+       
+      </div>
+    </div>
+  </header>
+
+  
+   <section class="cards">
+   
+    <% if (foods && foods.length) { %>
+      <% foods.forEach(food => { %>
+        <div class="card">
+          <img src="<%= food.image %>" alt="<%= food.name %>">
+          <h3><%= food.name %></h3>
+          <p class="price">Price: <%= food.price %></p>
+          <div class="card-buttons">
+         <a href="/info/<%= food._id %>" class="order-btn">View Details</a>
+
+            
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="no-items">No food items available.</p>
+    <% } %>
+  </section>
+
+  <%- include("partials/footer") %>
+
+</body>
+</html> 
+
